@@ -1,3 +1,4 @@
+
 name: Build Event Calender M APK
 
 on:
@@ -26,15 +27,14 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - - name: Set up Android SDK
-  uses: android-actions/setup-android@v3
-  with:
-    packages: platform-tools
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
-      - name: Install Android SDK packages
+      - name: Install Android SDK 35
         run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
@@ -52,7 +52,7 @@ jobs:
       - name: Build Debug APK
         run: gradle --no-daemon --stacktrace :app:assembleDebug
 
-      - name: Upload APK artifact
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Event-Calender-M-APK
