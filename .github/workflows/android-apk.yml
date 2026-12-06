@@ -1,9 +1,13 @@
+
 name: Build Event Calender M APK
 
 on:
   workflow_dispatch:
+
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
 
 permissions:
   contents: read
@@ -12,6 +16,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
@@ -21,14 +26,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
 
       - name: Install Android SDK 35
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+        run: |
+          sdkmanager "platform-tools" \
+                     "platforms;android-35" \
+                     "build-tools;35.0.0"
 
       - name: Set up Gradle 8.9
         uses: gradle/actions/setup-gradle@v4
@@ -36,7 +43,10 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build Debug APK
-        run: gradle --no-daemon --stacktrace :app:assembleDebug
+        run: |
+          gradle --no-daemon \
+          :app:assembleDebug \
+          --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
