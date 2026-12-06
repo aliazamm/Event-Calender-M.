@@ -48,7 +48,7 @@ jobs:
           echo "SDK: $ANDROID_HOME"
           sdkmanager --list_installed
 
-           - name: Validate File Provider XML
+      - name: Validate File Provider XML
         run: |
           echo "Checking file_paths.xml..."
           cat app/src/main/res/xml/file_paths.xml
