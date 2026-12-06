@@ -48,11 +48,15 @@ jobs:
           echo "SDK: $ANDROID_HOME"
           sdkmanager --list_installed
 
+           - name: Validate File Provider XML
+        run: |
+          echo "Checking file_paths.xml..."
+          cat app/src/main/res/xml/file_paths.xml
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('app/src/main/res/xml/file_paths.xml'); print('XML is valid')"
+
       - name: Build Debug APK
         run: |
-          gradle --no-daemon \
-          :app:assembleDebug \
-          --stacktrace
+          gradle --no-daemon :app:assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
